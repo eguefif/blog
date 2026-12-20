@@ -1,275 +1,212 @@
 /*
- * Custom theme for an economics & central banking blog.
- * Loaded after bootstrap + bootblog.css, so these rules override the defaults.
+ * Earthy, low-contrast-glare palette for willy-theme.
+ * Loaded after the theme's index.css, so these rules override its colors.
  *
- * Palette: warm parchment background (no pure white), deep "central bank" navy,
- * muted brass/gold accent, slate greys for secondary text.
+ * Light: warm linen paper, dark umber ink, clay links, sage accents.
+ * Dark:  warm charcoal-brown, oat text, soft clay links, muted sage accents.
+ * Nothing is pure white or pure black.
  */
 
-:root {
-  --bg:            #f3efe6;  /* parchment page background */
-  --bg-raised:     #f8f5ee;  /* cards, code, tables — soft, not white */
-  --bg-sunken:     #e9e3d6;  /* subtle bands, table stripes */
-  --ink:           #2a2f38;  /* main text: charcoal, not black */
-  --ink-muted:     #5d6573;  /* dates, metadata */
-  --navy:          #1f3a5f;  /* primary: headings, header band */
-  --navy-dark:     #162b47;
-  --brass:         #a8823a;  /* accent: hover, rules, highlights */
-  --brass-soft:    #d9c79e;
-  --green:         #3d6b55;  /* for "positive" callouts */
-  --rule:          #d8cfbd;  /* borders and dividers */
+/* ---------- Palette ---------- */
 
-  --font-title: "Lora", Georgia, "Times New Roman", serif;
-  --font-body:  "Source Sans 3", "Source Sans Pro", -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono:  "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+:root,
+.theme {
+  --bg:          #f3eee5;  /* linen page background */
+  --surface:     #e9e1d3;  /* code, blockquotes, table stripes */
+  --rule:        #d9cfbe;  /* borders and dividers */
+  --ink:         #3d3a33;  /* body text: warm umber-grey */
+  --heading:     #4a3b2c;  /* titles: deep walnut */
+  --muted:       #6b6256;  /* dates, metadata */
+  --link:        #9a5b3a;  /* clay */
+  --link-hover:  #5a7549;  /* sage */
+  --link-visited:#7d5a48;  /* faded clay */
+  --accent:      #5a7549;  /* sage: active menu item, toggles */
+  --highlight:   #dfe5d2;  /* soft sage wash behind post titles */
+  --table-head:  #5b6b4f;  /* moss */
+  --on-dark:     #f3eee5;
+
+  /* the theme's own variables */
+  --primary-color: var(--accent);
+  --default-color: var(--ink);
+  --inverse-color: var(--bg);
+}
+
+#dark-mode:checked ~ .theme {
+  --bg:          #24211d;  /* warm charcoal-brown */
+  --surface:     #2e2a25;
+  --rule:        #3d372f;
+  --ink:         #ddd4c4;  /* oat */
+  --heading:     #e8dcc6;
+  --muted:       #a0968a;
+  --link:        #d49a6c;  /* soft clay */
+  --link-hover:  #a9bf95;  /* soft sage */
+  --link-visited:#c08f6e;
+  --accent:      #a9bf95;
+  --highlight:   #3a4334;  /* deep moss wash */
+  --table-head:  #4a5641;
+  --on-dark:     #efe6d6;
+
+  --primary-color: var(--accent);
+  --default-color: var(--ink);
+  --inverse-color: var(--bg);
 }
 
 /* ---------- Base ---------- */
 
-html, body {
+html,
+body {
+  background-color: var(--bg);
+}
+
+.theme {
   background-color: var(--bg);
   color: var(--ink);
-}
-
-body {
-  font-family: var(--font-body);
-  font-size: 1.075rem;
-  line-height: 1.7;
-}
-
-a {
-  color: var(--navy);
-  text-decoration-color: var(--brass-soft);
-}
-a:hover, a:focus {
-  color: var(--brass);
-  text-decoration-color: var(--brass);
+  transition: background-color .2s ease, color .2s ease;
 }
 
 ::selection {
-  background: var(--brass-soft);
-  color: var(--navy-dark);
+  background: var(--highlight);
+  color: var(--heading);
 }
-
-/* ---------- Titles: softer serif ---------- */
 
 h1, h2, h3, h4, h5, h6,
-.blog-header-logo,
-.display-4 {
-  font-family: var(--font-title);
-  font-weight: 500;
-  color: var(--navy);
-  letter-spacing: 0.005em;
+.cover__title a {
+  color: var(--heading);
 }
 
-h1, .h1 { font-weight: 600; }
-h1 a, h2 a, h3 a, .p-name a, .entry-title a {
-  color: var(--navy);
-  text-decoration: none;
-}
-h1 a:hover, h2 a:hover, h3 a:hover, .p-name a:hover, .entry-title a:hover {
-  color: var(--brass);
+/* willy-theme: .layout is a wrapping flex container with min-height:100vh;
+   by default the spare height is shared between the header row and the
+   content row, leaving a big gap under the title. Pack rows at the top. */
+.layout {
+  align-content: flex-start;
 }
 
-/* ---------- Header & navigation ---------- */
+/* ---------- Header, menu, dark-mode toggle ---------- */
 
-.blog-header {
-  border-bottom: 2px solid var(--brass);
-}
-
-.blog-header-logo,
-.blog-header-logo.text-dark,
-#blog-title {
-  color: var(--navy) !important;
-  font-weight: 600;
-}
-.blog-header-logo:hover #blog-title {
-  color: var(--brass) !important;
+.menu {
+  background-color: var(--bg);
 }
 
-/* Bootstrap's bg-white on the navbars */
-.bg-white,
-.navbar.bg-white,
-.navbar-light.bg-light {
-  background-color: var(--bg) !important;
+/* On wide screens the theme draws a 1px divider on the right of the
+   left-hand menu column; remove it. */
+@media (min-width: 1024px) {
+  .menu {
+    border-right-width: 0;
+  }
 }
 
-.navbar {
-  border-bottom: none;
-}
-
-/* Hide the menu bar entirely while it has no links */
-.navbar.static-top:not(:has(.nav-item)) {
-  display: none;
-}
-
-.navbar-light .navbar-nav .nav-link {
-  color: var(--ink-muted);
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.9rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.navbar-light .navbar-nav .nav-link:hover,
-.navbar-light .navbar-nav .nav-link:focus {
-  color: var(--navy);
-}
-.navbar-light .navbar-nav .active > .nav-link,
-.navbar-light .navbar-nav .nav-link.active {
-  color: var(--navy);
-  box-shadow: inset 0 -2px 0 var(--brass);
-}
-
-.dropdown-menu {
-  background-color: var(--bg-raised);
+.menu__link,
+.pagination__link,
+.hover\:menu__link:hover,
+.hover\:pagination__link:hover {
+  color: var(--link);
   border-color: var(--rule);
 }
-.dropdown-item { color: var(--ink); }
-.dropdown-item:hover, .dropdown-item:focus {
-  background-color: var(--bg-sunken);
-  color: var(--navy);
+
+.menu__link:hover,
+.pagination__link:hover {
+  color: var(--link-hover);
+}
+
+.menu ul li.active,
+.menu ul li.active a {
+  color: var(--accent);
+}
+
+.dark-mode-label,
+.hover\:dark-mode-label:hover {
+  color: var(--muted);
+}
+
+.dark-mode-label:hover {
+  color: var(--accent);
 }
 
 /* ---------- Posts ---------- */
 
-.body-content {
-  padding-top: 1.5rem;
+article .header__title__link,
+article .hover\:header__title__link:hover {
+  background-color: var(--highlight);
+  color: var(--heading);
+  border-radius: 3px;
 }
 
-.postindex article,
-.h-entry {
-  margin-bottom: 2.5rem;
+article .header__title a:hover {
+  background-color: var(--highlight);
+  color: var(--link);
 }
 
-.postindex article + article {
-  padding-top: 2rem;
-  border-top: 1px solid var(--rule);
+article .article__meta {
+  color: var(--muted);
 }
 
-.metadata,
-.metadata a,
-.dateline,
-.byline,
-.text-muted,
-.posttranslations {
-  color: var(--ink-muted) !important;
-  font-size: 0.9rem;
+article .article__meta__link,
+article .hover\:article__meta__link:hover {
+  color: var(--link);
 }
 
-.e-content p,
-.entry-content p {
-  margin-bottom: 1.15rem;
+article .article__meta__link:hover {
+  color: var(--link-hover);
 }
 
-blockquote {
-  margin: 1.5rem 0;
-  padding: 0.75rem 1.25rem;
-  border-left: 4px solid var(--brass);
-  background: var(--bg-raised);
+section a {
+  color: var(--link);
+  text-decoration-color: var(--rule);
+}
+
+section a:visited {
+  color: var(--link-visited);
+}
+
+section a:hover {
+  color: var(--link-hover);
+  text-decoration-color: currentColor;
+}
+
+article blockquote {
+  background-color: var(--surface);
+  border-color: var(--accent);
   color: var(--ink);
-  font-style: italic;
 }
 
 hr {
-  border-top: 1px solid var(--rule);
-}
-
-/* Tags */
-.tags a, .tags .tag, a.reference.badge, .badge-light, .badge {
-  background-color: var(--bg-sunken);
-  color: var(--navy);
-  border: 1px solid var(--rule);
-  font-weight: 600;
-}
-.tags a:hover { background-color: var(--brass-soft); color: var(--navy-dark); }
-
-/* ---------- Tables (data-heavy posts) ---------- */
-
-table, .table {
-  background-color: var(--bg-raised);
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-table th, .table th, table thead th {
-  background-color: var(--navy);
-  color: var(--bg);
-  border-color: var(--navy) !important;
-  font-weight: 600;
-}
-table td, .table td {
-  border-color: var(--rule) !important;
-}
-table tbody tr:nth-child(even) {
-  background-color: var(--bg-sunken);
+  border-color: var(--rule);
 }
 
 /* ---------- Code ---------- */
 
-code {
-  color: var(--navy-dark);
-  background: var(--bg-sunken);
-  padding: 0.1em 0.35em;
-  border-radius: 3px;
-  font-family: var(--font-mono);
-  font-size: 0.9em;
+section code {
+  background-color: var(--surface);
+  color: var(--heading);
 }
-pre, pre.code, .code, .highlight pre {
-  background-color: var(--bg-raised) !important;
+
+pre,
+pre.code,
+.code,
+.highlight pre {
+  background-color: var(--surface) !important;
   border: 1px solid var(--rule);
   border-radius: 4px;
-  font-family: var(--font-mono);
 }
-pre code { background: transparent; padding: 0; }
 
-/* ---------- Cards / featured / jumbotron ---------- */
+pre code,
+section pre code {
+  background: transparent;
+  padding: 0;
+}
 
-.card, .jumbotron {
-  background-color: var(--bg-raised);
+/* ---------- Tables ---------- */
+
+article table thead {
+  background-color: var(--table-head);
+  color: var(--on-dark);
+}
+
+article table td,
+article table th {
   border-color: var(--rule);
 }
-.jumbotron.bg-dark, .bg-dark {
-  background-color: var(--navy) !important;
-}
 
-/* ---------- Pager & buttons ---------- */
-
-.pager a, .page-link, .btn-outline-secondary, .btn-secondary {
-  background-color: var(--bg-raised);
-  border-color: var(--rule);
-  color: var(--navy);
+article table tbody tr:nth-child(even) {
+  background-color: var(--surface);
 }
-.pager a:hover, .page-link:hover, .btn-outline-secondary:hover, .btn-secondary:hover {
-  background-color: var(--navy);
-  border-color: var(--navy);
-  color: var(--bg);
-}
-.btn-primary, .page-item.active .page-link {
-  background-color: var(--navy);
-  border-color: var(--navy);
-  color: var(--bg);
-}
-
-/* ---------- Forms (search) ---------- */
-
-.form-control {
-  background-color: var(--bg-raised);
-  border-color: var(--rule);
-  color: var(--ink);
-}
-.form-control:focus {
-  background-color: var(--bg-raised);
-  border-color: var(--brass);
-  box-shadow: 0 0 0 0.2rem rgba(168, 130, 58, 0.2);
-}
-
-/* ---------- Footer ---------- */
-
-#footer {
-  margin-top: 3rem;
-  padding: 1.5rem 0 2rem;
-  border-top: 2px solid var(--brass);
-  color: var(--ink-muted);
-  font-size: 0.9rem;
-}
-#footer a { color: var(--navy); }

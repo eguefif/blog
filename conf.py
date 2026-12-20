@@ -150,7 +150,7 @@ NAVIGATION_LINKS = {
 NAVIGATION_ALT_LINKS = {DEFAULT_LANG: ()}
 
 # Name of the theme to use.
-THEME = "bootblog4"
+THEME = "willy-theme"
 
 # A theme color. In default themes, it might be displayed by some browsers as
 # the browser UI color (eg. Chrome on Android). Other themes might also use it
@@ -1273,6 +1273,17 @@ EXTRA_HEAD_DATA = """
 # (translatable)
 # BODY_END = ""
 
+# Dark mode by default: willy-theme's script restores the visitor's saved
+# choice from localStorage, but falls back to light when there is none.
+# This runs after it and switches to dark for visitors who never chose.
+BODY_END = """
+<script>
+if (localStorage.getItem("dark-mode") === null) {
+    document.getElementById("dark-mode").checked = true;
+}
+</script>
+"""
+
 # The possibility to extract metadata from the filename by using a
 # regular expression.
 # To make it work you need to name parts of your regular expression.
@@ -1349,7 +1360,8 @@ EXTRA_HEAD_DATA = """
 # Bundle JS and CSS into single files to make site loading faster in a HTTP/1.1
 # environment but is not recommended for HTTP/2.0 when caching is used.
 # Defaults to True.
-# USE_BUNDLES = True
+# willy-theme has no bundles definition and loads its own index.css
+USE_BUNDLES = False
 
 # Plugins you don't want to use. Be careful :-)
 DISABLED_PLUGINS = ["classify_archive", "classify_categories", "classify_tags"]
