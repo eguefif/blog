@@ -1097,6 +1097,7 @@ PRETTY_URLS = True
 # Want to use KaTeX instead of MathJax? While KaTeX may not support every
 # feature yet, it's faster and the output looks better.
 # USE_KATEX = False
+USE_KATEX = True
 
 # KaTeX auto-render settings. If you want support for the $.$ syntax (which may
 # conflict with running text!), just use this config:
@@ -1127,12 +1128,20 @@ MARKDOWN_EXTENSIONS = [
     "markdown.extensions.fenced_code",
     "markdown.extensions.codehilite",
     "markdown.extensions.extra",
+    # Protects $...$ and $$...$$ math from Markdown (backslashes, *, _) and
+    # wraps it in \(...\) / \[...\] for KaTeX to render.
+    "pymdownx.arithmatex",
 ]
 
 # Options to be passed to markdown extensions (See https://python-markdown.github.io/reference/)
 # Default is {DEFAULT_LANG: {}} (no config at all)
 # (translatable)
 # MARKDOWN_EXTENSION_CONFIGS = {DEFAULT_LANG: {}}
+MARKDOWN_EXTENSION_CONFIGS = {
+    DEFAULT_LANG: {
+        "pymdownx.arithmatex": {"generic": True},
+    },
+}
 
 
 # Extra options to pass to the pandoc command, empty by default.
