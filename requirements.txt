@@ -1,1 +1,2 @@
 nikola[extras]>=8.3.3
+pymdown-extensions
