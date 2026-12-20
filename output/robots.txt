@@ -1,4 +1,0 @@
-Sitemap: https://blog.eguefif.org/sitemapindex.xml
-
-User-Agent: *
-Host: blog.eguefif.org
